@@ -1,10 +1,15 @@
+import os
+from pathlib import Path
 import sqlite3
 from datetime import date
 from models import Student, Group, Teacher, Absence
 
 class Database:
-    def __init__(self, db_path="attendance.db"):
-        self.db_path = db_path
+    def __init__(self, 
+                #  db_path="attendance.db"
+                 ):
+        self.db_path = os.getenv('DATABASE_PATH', 'data/database.db')
+        Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
         self.init_tables()
 
     def init_tables(self):

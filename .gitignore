@@ -17,7 +17,7 @@ ENV/
 
 # Database
 pgdata/
-*.db
+# *.db
 *.db-journal
 
 # IDE and editor files
